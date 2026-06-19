@@ -26,18 +26,43 @@ public class TransaksiDAO {
         String sql = "INSERT INTO transaksi (penyewa_id, kendaraan_id, tanggal_mulai, " +
                      "tanggal_selesai, total_harga, status) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setLong(1, t.getPenyewa().getId());
             pstmt.setLong(2, t.getKendaraan().getId());
             pstmt.setTimestamp(3, Timestamp.valueOf(t.getTanggalMulai()));
             pstmt.setTimestamp(4, Timestamp.valueOf(t.getTanggalSelesai()));
             pstmt.setDouble(5, t.getTotalHarga());
             pstmt.setString(6, t.getStatus());
-            return pstmt.executeUpdate() > 0;
+            int affected = pstmt.executeUpdate();
+            if (affected > 0) {
+                try (ResultSet keys = pstmt.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        t.setId(keys.getLong(1));
+                    }
+                }
+                return true;
+            }
+            return false;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public List<Transaksi> findByPenyewa(Long penyewaId) {
+        List<Transaksi> list = new ArrayList<>();
+        String sql = "SELECT * FROM transaksi WHERE penyewa_id = ? ORDER BY id DESC";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setLong(1, penyewaId);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                list.add(mapResultSetToTransaksi(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
     }
     
     public List<Transaksi> getAll() {

@@ -173,23 +173,31 @@
         </div>
         
         <div class="menu-grid">
-            <a href="kendaraan" class="menu-card">
-                <div class="icon">🚗</div>
-                <h3>Kelola Kendaraan</h3>
-                <p>Tambah, edit, hapus, dan toggle ketersediaan</p>
-            </a>
-            
-            <a href="#" class="menu-card green">
-                <div class="icon">📋</div>
-                <h3>Transaksi</h3>
-                <p>Lihat dan kelola semua transaksi penyewaan</p>
-            </a>
-            
-            <a href="#" class="menu-card orange">
-                <div class="icon">💰</div>
-                <h3>Pembayaran</h3>
-                <p>Konfirmasi pembayaran dari penyewa</p>
-            </a>
+            <% if (user.isAdmin()) { %>
+                <a href="kendaraan" class="menu-card">
+                    <div class="icon">🚗</div>
+                    <h3>Kelola Kendaraan</h3>
+                    <p>Tambah, edit, hapus, dan toggle ketersediaan</p>
+                </a>
+
+                <a href="transaksi" class="menu-card green">
+                    <div class="icon">📋</div>
+                    <h3>Semua Transaksi</h3>
+                    <p>Lihat semua penyewaan dan selesaikan sewa</p>
+                </a>
+            <% } else { %>
+                <a href="sewa" class="menu-card">
+                    <div class="icon">🚗</div>
+                    <h3>Sewa Kendaraan</h3>
+                    <p>Lihat kendaraan tersedia dan sewa sekarang</p>
+                </a>
+
+                <a href="transaksi" class="menu-card green">
+                    <div class="icon">📋</div>
+                    <h3>Transaksi Saya</h3>
+                    <p>Lihat riwayat sewa dan lakukan pembayaran</p>
+                </a>
+            <% } %>
         </div>
     </div>
 </body>

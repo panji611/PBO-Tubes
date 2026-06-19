@@ -39,6 +39,10 @@ public class TransaksiService {
     public List<Transaksi> getAllTransaksi() {
         return transaksiDAO.getAll();
     }
+
+    public List<Transaksi> getTransaksiByPenyewa(User penyewa) {
+        return transaksiDAO.findByPenyewa(penyewa.getId());
+    }
     
     public Transaksi findById(Long id) {
         return transaksiDAO.findById(id);

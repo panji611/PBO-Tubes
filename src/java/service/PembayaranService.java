@@ -10,13 +10,24 @@ package service;
  */
 import java.util.List;
 import model.Pembayaran;
+import model.Transaksi;
 import dao.PembayaranDAO;
 
 public class PembayaranService {
-    
+
     private PembayaranDAO pembayaranDAO = new PembayaranDAO();
-    
+
     public boolean createPembayaran(Pembayaran p) {
+        return pembayaranDAO.create(p);
+    }
+
+    /**
+     * Pembayaran dummy: langsung dianggap BERHASIL tanpa proses bayar nyata.
+     * Dipakai untuk testing fitur penyewaan.
+     */
+    public boolean prosesPembayaranDummy(Transaksi transaksi, String metode) {
+        Pembayaran p = new Pembayaran(transaksi, metode);
+        p.setBerhasil();
         return pembayaranDAO.create(p);
     }
     
