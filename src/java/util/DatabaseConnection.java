@@ -14,33 +14,26 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
     
-    private static final String URL = "jdbc:mysql://localhost:3306/gorent_db?useSSL=false";
+    private static final String URL = "jdbc:mysql://localhost:3306/gorent_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
     private static final String USERNAME = "root";
     private static final String PASSWORD = ""; // Sesuaikan dengan password MySQL Anda
-    
-    private static Connection connection = null;
-    
-    public static Connection getConnection() {
-        if (connection == null) {
-            try {
-                Class.forName("com.mysql.cj.jdbc.Driver");
-                connection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-                System.out.println("Database connected!");
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }
-        return connection;
-    }
-    
-    public static void closeConnection() {
+
+    static {
         try {
-            if (connection != null && !connection.isClosed()) {
-                connection.close();
-                connection = null;
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(
+                "MySQL JDBC Driver tidak ditemukan. Pastikan mysql-connector-java ada di WEB-INF/lib. " + e);
         }
+    }
+
+    /**
+     * Mengembalikan koneksi BARU setiap kali dipanggil. Setiap caller (DAO)
+     * bertanggung jawab menutup koneksinya, biasanya lewat try-with-resources.
+     * Jangan dibuat singleton: koneksi yang dibagi akan ditutup oleh
+     * try-with-resources pertama dan menyebabkan semua query berikutnya gagal.
+     */
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USERNAME, PASSWORD);
     }
 }
