@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/web/index.jsp</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/util/DatabaseConnection.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/model/User.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/model/Kendaraan.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/model/Mobil.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/model/Motor.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/model/Transaksi.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/model/Pembayaran.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/dao/UserDAO.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/dao/KendaraanDAO.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/dao/TransaksiDAO.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/dao/PembayaranDAO.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/service/UserService.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/service/KendaraanService.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/service/TransaksiService.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/service/PembayaranService.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/servlet/LoginServlet.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/servlet/RegisterServlet.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/servlet/LogoutServlet.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/servlet/KendaraanServlet.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/src/java/filter/AuthFilter.java</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/web/register.jsp</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/web/dashboard.jsp</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/web/kendaraan.jsp</file>
+            <file>file:/C:/Users/Panji/OneDrive/Dokumen/NetBeansProjects/gorent/web/kendaraan-form.jsp</file>
+        </group>
+    </open-files>
+</project-private>
